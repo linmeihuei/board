@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>班級重要資訊佈告欄</title>
+    <!-- 引入 Tailwind CSS 快速排版 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 FontAwesome 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入 Google Fonts (Noto Sans TC) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        // 自訂 Tailwind 色彩配置 (大地色/粉彩溫暖色系)
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        warm: {
+                            50: '#FDFBF7',  /* 非常柔和的米白底色 */
+                            100: '#F5EFE6', /* 淡淡的燕麥色 */
+                            200: '#E8DCC4',
+                            300: '#D9C5A3',
+                            400: '#C7A97A',
+                            500: '#B58D52',
+                            600: '#94703E',
+                            700: '#755631', /* 溫暖的深木色 (文字主色) */
+                            800: '#5C4429',
+                            900: '#4A3723',
+                        },
+                        pastel: {
+                            pink: '#FFE5E5',
+                            yellow: '#FFF3CD',
+                            green: '#E8F5E9',
+                            blue: '#E3F2FD',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #FDFBF7; /* warm-50 */
+            color: #755631; /* warm-700 */
+        }
+        
+        /* 漸變出現動畫 */
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+            transform: translateY(15px);
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-warm-300 selection:text-warm-900 pb-12">
+
+    <!-- 頂部橫幅 (Header) -->
+    <header class="bg-gradient-to-r from-warm-200 via-warm-100 to-warm-200 shadow-sm rounded-b-[2.5rem] mb-8 relative overflow-hidden">
+        <!-- 裝飾圓形 -->
+        <div class="absolute -top-10 -left-10 w-32 h-32 bg-white/40 rounded-full blur-xl"></div>
+        <div class="absolute -bottom-12 -right-10 w-40 h-40 bg-warm-300/20 rounded-full blur-2xl"></div>
+        
+        <div class="container mx-auto px-6 py-10 max-w-2xl relative z-10 text-center">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-white rounded-full shadow-sm mb-4 text-warm-600 text-2xl">
+                <i class="fa-solid fa-seedling"></i>
+            </div>
+            <h1 class="text-3xl font-black text-warm-800 tracking-wide mb-2">高一甲班 佈告欄</h1>
+            <p class="text-warm-600 font-medium text-sm flex items-center justify-center space-x-2">
+                <i class="fa-regular fa-calendar-check"></i>
+                <span id="current-date">載入日期中...</span>
+            </p>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="container mx-auto px-4 max-w-2xl space-y-6">
+
+        <!-- 區塊 A：導師的話 -->
+        <section class="bg-white rounded-3xl p-6 shadow-sm border border-warm-100 fade-in-up">
+            <div class="flex items-center space-x-3 mb-4">
+                <div class="w-10 h-10 rounded-full bg-pastel-pink flex items-center justify-center text-rose-400 text-lg">
+                    <i class="fa-solid fa-comment-dots"></i>
+                </div>
+                <h2 class="text-xl font-bold text-warm-800">導師的話</h2>
+            </div>
+            <div class="bg-warm-50 rounded-2xl p-5 relative">
+                <i class="fa-solid fa-quote-left absolute top-4 left-4 text-warm-200 text-3xl opacity-50"></i>
+                <p class="text-warm-700 leading-relaxed relative z-10 pl-6 text-sm sm:text-base">
+                    各位家長與同學好：<br>
+                    開學已經一個月了，很高興看到大家逐漸適應高中的生活節奏。這週天氣變化較大，請記得多帶一件薄外套來學校，避免著涼。<br><br>
+                    學習是一場馬拉松，不急於一時的衝刺，每天進步一點點，我們一起加油！有任何問題都隨時歡迎來辦公室找我聊聊喔 😊
+                </p>
+                <div class="mt-3 text-right text-sm font-bold text-warm-600">
+                    — 莊老師 敬上
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊 B：本週重要事項 -->
+        <section class="bg-white rounded-3xl p-6 shadow-sm border border-warm-100 fade-in-up delay-100">
+            <div class="flex items-center space-x-3 mb-4">
+                <div class="w-10 h-10 rounded-full bg-pastel-yellow flex items-center justify-center text-amber-500 text-lg">
+                    <i class="fa-solid fa-thumbtack"></i>
+                </div>
+                <h2 class="text-xl font-bold text-warm-800">本週重要事項</h2>
+            </div>
+            <ul class="space-y-4">
+                <li class="flex items-start bg-white border-l-4 border-amber-300 pl-4 py-1">
+                    <i class="fa-solid fa-circle-check text-amber-400 mt-1 mr-3 text-sm"></i>
+                    <div>
+                        <h3 class="font-bold text-warm-800">週二 (10/12)：健康檢查</h3>
+                        <p class="text-sm text-warm-600 mt-0.5">請於早上 8:10 前準時到校，當日請穿著方便穿脫的體育服裝。</p>
+                    </div>
+                </li>
+                <li class="flex items-start bg-white border-l-4 border-rose-300 pl-4 py-1">
+                    <i class="fa-solid fa-circle-check text-rose-400 mt-1 mr-3 text-sm"></i>
+                    <div>
+                        <h3 class="font-bold text-warm-800">週四 (10/14)：繳交午餐回條</h3>
+                        <p class="text-sm text-warm-600 mt-0.5">請班長務必於中午前，將全班的下個月午餐調查回條收齊交至總務處。</p>
+                    </div>
+                </li>
+                <li class="flex items-start bg-white border-l-4 border-blue-300 pl-4 py-1">
+                    <i class="fa-solid fa-circle-check text-blue-400 mt-1 mr-3 text-sm"></i>
+                    <div>
+                        <h3 class="font-bold text-warm-800">週五 (10/15)：英文平時測驗</h3>
+                        <p class="text-sm text-warm-600 mt-0.5">考試範圍為課本 L2 單字與文法，請大家提早準備。</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 區塊 C：學校重要連結 -->
+        <section class="bg-white rounded-3xl p-6 shadow-sm border border-warm-100 fade-in-up delay-200">
+            <div class="flex items-center space-x-3 mb-5">
+                <div class="w-10 h-10 rounded-full bg-pastel-blue flex items-center justify-center text-blue-500 text-lg">
+                    <i class="fa-solid fa-link"></i>
+                </div>
+                <h2 class="text-xl font-bold text-warm-800">學校重要連結</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- 連結按鈕 1 -->
+                <a href="#" class="group flex items-center p-4 bg-warm-50 rounded-2xl hover:bg-warm-100 transition duration-200 border border-transparent hover:border-warm-200">
+                    <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-warm-500 mr-3 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-school"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-warm-800 text-sm">學校官方網站</div>
+                        <div class="text-xs text-warm-500 mt-0.5">查看校園最新公告</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right ml-auto text-warm-300 group-hover:text-warm-500 transition-colors"></i>
+                </a>
+                
+                <!-- 連結按鈕 2 -->
+                <a href="#" class="group flex items-center p-4 bg-warm-50 rounded-2xl hover:bg-warm-100 transition duration-200 border border-transparent hover:border-warm-200">
+                    <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-warm-500 mr-3 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-warm-800 text-sm">線上學習平台</div>
+                        <div class="text-xs text-warm-500 mt-0.5">下載上課講義與教材</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right ml-auto text-warm-300 group-hover:text-warm-500 transition-colors"></i>
+                </a>
+
+                <!-- 連結按鈕 3 -->
+                <a href="#" class="group flex items-center p-4 bg-warm-50 rounded-2xl hover:bg-warm-100 transition duration-200 border border-transparent hover:border-warm-200 sm:col-span-2">
+                    <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-warm-500 mr-3 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-warm-800 text-sm">學生成績查詢系統</div>
+                        <div class="text-xs text-warm-500 mt-0.5">查詢平時成績與出缺席紀錄 (需輸入學號登入)</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right ml-auto text-warm-300 group-hover:text-warm-500 transition-colors"></i>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="mt-12 text-center text-warm-400 text-xs font-medium fade-in-up delay-300">
+        <p><i class="fa-solid fa-heart text-pastel-pink text-sm mr-1"></i> 為班級打造的專屬空間 · 本佈告欄每週更新</p>
+    </footer>
+
+    <!-- JS：動態設定今日日期 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateElement = document.getElementById('current-date');
+            const today = new Date();
+            
+            const year = today.getFullYear();
+            const month = today.getMonth() + 1; // 月份是 0-11
+            const date = today.getDate();
+            
+            const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+            const weekday = weekdays[today.getDay()];
+            
+            dateElement.textContent = `今天是 ${year} 年 ${month} 月 ${date} 日 (星期${weekday})`;
+        });
+    </script>
+</body>
+</html>
